@@ -219,11 +219,19 @@
       const d = Math.abs(mine[i] - target[i]) + Math.abs(mine[i + 1] - target[i + 1]) +
                 Math.abs(mine[i + 2] - target[i + 2]);
       if (d > 12) {
+        const px = (i / 4) % size;
+        const py = Math.floor((i / 4) / size);
         const tooMuchInk = mine[i] + mine[i + 1] + mine[i + 2] < target[i] + target[i + 1] + target[i + 2];
-        img.data[i] = tooMuchInk ? 0 : 200;
-        img.data[i + 1] = tooMuchInk ? 150 : 40;
-        img.data[i + 2] = tooMuchInk ? 170 : 60;
-        img.data[i + 3] = 232;
+        // two cues, not one: a filled patch for "too little ink" and a diagonal
+        // hatch for "too much ink", so the difference survives colour-blindness
+        const hatched = ((px + py) % 9) < 4;
+        if (tooMuchInk) {
+          img.data[i] = 0; img.data[i + 1] = 120; img.data[i + 2] = 140;
+          img.data[i + 3] = hatched ? 235 : 90;
+        } else {
+          img.data[i] = 200; img.data[i + 1] = 40; img.data[i + 2] = 60;
+          img.data[i + 3] = 232;
+        }
       }
     }
     ctx.putImageData(img, 0, 0);

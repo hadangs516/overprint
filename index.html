@@ -32,6 +32,14 @@
       stacking order reproduces the client's proof. Rearrange the stack until the preview matches.
     </p>
     <p class="hint">Tap two sheets to swap them, or drag a sheet onto another. Arrow keys work too.</p>
+    <details class="howto" open>
+      <summary>First time? Read the proof in three steps</summary>
+      <ol>
+        <li><strong>Start where two inks overlap.</strong> The patch where they meet is darker than either sheet alone.</li>
+        <li><strong>Ask which ink is on top.</strong> Pull the stack down to a two-sheet pair and swap them: the patch that matches the proof tells you which of the two is printed later.</li>
+        <li><strong>Work through the pairs.</strong> Each confirmed pair removes options. The swap counter and the difference view tell you how far off you are — nothing counts as solved until every patch matches.</li>
+      </ol>
+    </details>
   </section>
 
   <div class="press">
@@ -51,8 +59,8 @@
         <canvas id="diffCanvas" class="diff" width="360" height="360" aria-hidden="true"></canvas>
       </div>
       <p class="diffkey" id="diffKey" hidden>
-        <span class="sw sw-missing" aria-hidden="true"></span> ink missing here
-        <span class="sw sw-extra" aria-hidden="true"></span> ink too high
+        <span class="sw sw-missing" aria-hidden="true"></span> too little ink (solid)
+        <span class="sw sw-extra" aria-hidden="true"></span> too much ink (striped)
       </p>
     </figure>
   </div>

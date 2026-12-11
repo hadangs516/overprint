@@ -301,7 +301,26 @@
 
   const cache = new Map();
   function getPuzzle(key) {
-    if (!cache.has(key)) cache.set(key, buildPuzzle(key));
+    if (!cache.has(key)) {
+      let puzzle = buildPuzzle(key);
+      // A seed that cannot produce an unambiguous proof is rare, but it must not
+      // leave the page empty: try salted seeds, then fall back to a recent day.
+      for (let salt = 1; !puzzle && salt <= 6; salt++) {
+        puzzle = buildPuzzle(key + '#' + salt);
+      }
+      if (!puzzle) {
+        const start = Date.parse(START_ISSUE + 'T00:00:00Z');
+        const day = Date.parse(key + 'T00:00:00Z');
+        for (let back = 1; !puzzle && back <= 30; back++) {
+          const d = new Date(day - back * 86400000);
+          const alt = d.toISOString().slice(0, 10);
+          if (Date.parse(alt) < start) continue;
+          puzzle = buildPuzzle(alt);
+        }
+      }
+      if (puzzle) puzzle.fallbackKey = puzzle.key === key ? null : puzzle.key;
+      cache.set(key, puzzle);
+    }
     return cache.get(key);
   }
 
