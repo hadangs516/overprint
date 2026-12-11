@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overprint — the daily print-shop puzzle</title>
+<meta name="description" content="A new press proof every day. Five ink sheets, one correct print order. Match the proof.">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="icons/ink.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#stackTitle">Skip to the ink stack</a>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <h1>Overprint</h1>
+    <p class="tag">a daily print-shop puzzle</p>
+  </div>
+  <div class="issue">
+    <p class="issue-no">Issue <span id="issueNo">—</span></p>
+    <p class="issue-date" id="issueDate"></p>
+    <p class="streak" id="streak" aria-live="polite"></p>
+  </div>
+</header>
+
+<main>
+  <section class="brief" aria-labelledby="briefTitle">
+    <h2 id="briefTitle">The job</h2>
+    <p>
+      The shop mixed up today's ink order. Five translucent sheets are in the press, but only one
+      stacking order reproduces the client's proof. Rearrange the stack until the preview matches.
+    </p>
+    <p class="hint">Tap two sheets to swap them, or drag a sheet onto another. Arrow keys work too.</p>
+  </section>
+
+  <div class="press">
+    <figure class="proof">
+      <figcaption>Client's proof</figcaption>
+      <div class="paper">
+        <canvas id="targetCanvas" width="360" height="360" role="img"
+                aria-label="The client's proof: the finished print you are trying to reproduce."></canvas>
+      </div>
+    </figure>
+
+    <figure class="proof">
+      <figcaption>Your press <span id="pressNote" class="note"></span></figcaption>
+      <div class="paper">
+        <canvas id="pressCanvas" width="360" height="360" role="img"
+                aria-label="Your press: the print produced by your current stacking order."></canvas>
+        <canvas id="diffCanvas" class="diff" width="360" height="360" aria-hidden="true"></canvas>
+      </div>
+      <p class="diffkey" id="diffKey" hidden>
+        <span class="sw sw-missing" aria-hidden="true"></span> ink missing here
+        <span class="sw sw-extra" aria-hidden="true"></span> ink too high
+      </p>
+    </figure>
+  </div>
+
+  <section class="stack" aria-labelledby="stackTitle">
+    <div class="stack-head">
+      <h2 id="stackTitle">The stack <small>top sheet first</small></h2>
+      <p class="moves">Swaps: <strong id="moves">0</strong> · Par: <strong id="par">—</strong></p>
+    </div>
+    <ol id="sheetList" class="sheets" aria-describedby="stackHelp"></ol>
+    <p id="stackHelp" class="sr-only">
+      Each button is an ink sheet. Press Enter or Space to pick a sheet, then choose another to swap
+      the two. Use the up and down arrow keys on a focused sheet to move it through the stack.
+    </p>
+    <div class="actions">
+      <button id="printBtn" class="btn primary" type="button">Print</button>
+      <button id="diffBtn" class="btn" type="button" aria-pressed="false">Show differences</button>
+      <button id="hintBtn" class="btn" type="button">Hint (1)</button>
+      <button id="shareBtn" class="btn ghost" type="button" hidden>Copy result</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="archive" aria-labelledby="archiveTitle">
+    <h2 id="archiveTitle">Previous issues</h2>
+    <p class="archive-note">Every past day is playable. Your streak only counts today's issue solved on its day.</p>
+    <ul id="archiveList" class="archive-list"></ul>
+  </section>
+
+  <section class="about" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">How it works</h2>
+    <p>
+      Ink is translucent. Where two sheets overlap, the sheet printed later wins the colour, and the
+      result cannot be reached by any other order. Each day's puzzle is generated from the date and
+      checked in your browser: all 120 possible orders are printed and compared, and only a proof with
+      exactly one match is served.
+    </p>
+    <p>
+      Built for Meltdown Hacks 2026. No account, no tracking, no network calls after the page loads.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>Overprint · Meltdown Hacks 2026 · <a href="https://github.com/hadangs516/overprint">source</a></p>
+</footer>
+
+<div id="winDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
+  <div class="dialog-body">
+    <h2 id="winTitle">Press proof matched</h2>
+    <p id="winText"></p>
+    <div class="dialog-actions">
+      <button id="winShare" class="btn primary" type="button">Copy result</button>
+      <button id="winClose" class="btn" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/puzzle.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
